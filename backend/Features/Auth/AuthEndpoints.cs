@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 
 namespace PortfolioApi.Features.Auth;
@@ -26,6 +27,19 @@ public static class AuthEndpoints
         {
             var result = await signInManager.PasswordSignInAsync(dto.Email, dto.Password, false, false);
             return result.Succeeded ? Results.Ok() : Results.Unauthorized();
+        });
+
+        group.MapGet("/me", (ClaimsPrincipal user) =>
+        {
+            var email = user.Identity?.Name ?? "";
+            var roles = user.FindAll(ClaimTypes.Role).Select(claim => claim.Value).ToList();
+            return Results.Ok(new UserDto(email, roles));
+        }).RequireAuthorization();
+
+        group.MapPost("/logout", async (SignInManager<IdentityUser> signInManager) =>
+        {
+            await signInManager.SignOutAsync();
+            return Results.Ok();
         });
     }
 }
