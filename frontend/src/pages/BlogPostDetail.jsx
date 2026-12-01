@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router'
-import { getBlogPost } from '../api/blogPosts.js'
+import { Link, useParams } from 'react-router'
+import { deleteBlogPost, getBlogPost } from '../api/blogPosts.js'
 
-function BlogPostDetail() {
+function BlogPostDetail({ canEdit }) {
   const { id } = useParams()
   const [blogPost, setBlogPost] = useState(null)
   const [loading, setLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
+  const [deleted, setDeleted] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
 
   useEffect(() => {
     let ignore = false
@@ -31,6 +33,28 @@ function BlogPostDetail() {
     }
   }, [id])
 
+  async function handleDelete() {
+    if (!window.confirm('Weet je zeker dat je deze blogpost wilt verwijderen?')) {
+      return
+    }
+
+    try {
+      await deleteBlogPost(id)
+      setDeleted(true)
+    } catch (error) {
+      setDeleteError(error.message)
+    }
+  }
+
+  if (deleted) {
+    return (
+      <>
+        <p>De blogpost is verwijderd.</p>
+        <Link to="/blog">Terug naar de blog</Link>
+      </>
+    )
+  }
+
   if (loading) {
     return <p>Blogpost laden...</p>
   }
@@ -48,6 +72,14 @@ function BlogPostDetail() {
       <h1>{blogPost.title}</h1>
       <p>Gepubliceerd: {new Date(blogPost.publishedAt).toLocaleDateString('nl-NL')}</p>
       <p>{blogPost.content}</p>
+
+      {canEdit && (
+        <p>
+          <Link to={`/blog/${blogPost.id}/edit`}>Bewerken</Link>
+          <button type="button" onClick={handleDelete}>Verwijderen</button>
+        </p>
+      )}
+      {deleteError && <p>{deleteError}</p>}
     </article>
   )
 }

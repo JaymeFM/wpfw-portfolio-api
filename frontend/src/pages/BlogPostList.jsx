@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { getBlogPosts } from '../api/blogPosts.js'
 import BlogPostCard from '../components/BlogPostCard.jsx'
 
-function BlogPostList() {
+function BlogPostList({ canEdit }) {
   const [blogPosts, setBlogPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
@@ -17,6 +18,7 @@ function BlogPostList() {
   return (
     <>
       <h1>Blog</h1>
+      {canEdit && <Link to="/blog/new">Nieuwe blogpost</Link>}
 
       {loading && <p>Blogposts laden...</p>}
       {errorMessage && <p>{errorMessage}</p>}

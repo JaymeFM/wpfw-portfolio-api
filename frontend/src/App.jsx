@@ -8,6 +8,7 @@ import ProjectDetail from './pages/ProjectDetail.jsx'
 import ProjectForm from './pages/ProjectForm.jsx'
 import BlogPostList from './pages/BlogPostList.jsx'
 import BlogPostDetail from './pages/BlogPostDetail.jsx'
+import BlogPostForm from './pages/BlogPostForm.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -40,8 +41,10 @@ function App() {
           <Route path="/projects/new" element={<ProjectForm />} />
           <Route path="/projects/:id" element={<ProjectDetail canEdit={canEdit} />} />
           <Route path="/projects/:id/edit" element={<ProjectForm />} />
-          <Route path="/blog" element={<BlogPostList />} />
-          <Route path="/blog/:id" element={<BlogPostDetail />} />
+          <Route path="/blog" element={<BlogPostList canEdit={canEdit} />} />
+          <Route path="/blog/new" element={<BlogPostForm />} />
+          <Route path="/blog/:id" element={<BlogPostDetail canEdit={canEdit} />} />
+          <Route path="/blog/:id/edit" element={<BlogPostForm />} />
           <Route path="/login" element={<Login onLogin={setUser} />} />
           <Route path="/register" element={<Register />} />
           <Route path="*" element={<NotFound />} />
