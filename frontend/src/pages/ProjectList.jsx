@@ -20,9 +20,9 @@ function ProjectList({ canEdit }) {
       <h1>Projecten</h1>
       {canEdit && <Link to="/projects/new">Nieuw project</Link>}
 
-      {loading && <p>Projecten laden...</p>}
-      {errorMessage && <p>{errorMessage}</p>}
-      {!loading && !errorMessage && projects.length === 0 && <p>Er zijn nog geen projecten.</p>}
+      {loading && <p role="status">Projecten laden...</p>}
+      {errorMessage && <p role="alert">{errorMessage}</p>}
+      {!loading && !errorMessage && projects.length === 0 && <p role="status">Er zijn nog geen projecten.</p>}
 
       <ul>
         {projects.map((project) => (

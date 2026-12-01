@@ -52,7 +52,7 @@ function Login({ onLogin }) {
         <button type="submit">Inloggen</button>
       </form>
 
-      {errorMessage && <p>{errorMessage}</p>}
+      {errorMessage && <p role="alert">{errorMessage}</p>}
     </>
   )
 }

@@ -20,9 +20,9 @@ function BlogPostList({ canEdit }) {
       <h1>Blog</h1>
       {canEdit && <Link to="/blog/new">Nieuwe blogpost</Link>}
 
-      {loading && <p>Blogposts laden...</p>}
-      {errorMessage && <p>{errorMessage}</p>}
-      {!loading && !errorMessage && blogPosts.length === 0 && <p>Er zijn nog geen blogposts.</p>}
+      {loading && <p role="status">Blogposts laden...</p>}
+      {errorMessage && <p role="alert">{errorMessage}</p>}
+      {!loading && !errorMessage && blogPosts.length === 0 && <p role="status">Er zijn nog geen blogposts.</p>}
 
       <ul>
         {blogPosts.map((blogPost) => (

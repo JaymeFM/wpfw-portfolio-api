@@ -49,22 +49,22 @@ function ProjectDetail({ canEdit }) {
   if (deleted) {
     return (
       <>
-        <p>Het project is verwijderd.</p>
+        <p role="status">Het project is verwijderd.</p>
         <Link to="/projects">Terug naar projecten</Link>
       </>
     )
   }
 
   if (loading) {
-    return <p>Project laden...</p>
+    return <p role="status">Project laden...</p>
   }
 
   if (errorMessage) {
-    return <p>{errorMessage}</p>
+    return <p role="alert">{errorMessage}</p>
   }
 
   if (project === null) {
-    return <p>Dit project bestaat niet.</p>
+    return <p role="alert">Dit project bestaat niet.</p>
   }
 
   return (
@@ -81,7 +81,7 @@ function ProjectDetail({ canEdit }) {
           <button type="button" onClick={handleDelete}>Verwijderen</button>
         </p>
       )}
-      {deleteError && <p>{deleteError}</p>}
+      {deleteError && <p role="alert">{deleteError}</p>}
     </article>
   )
 }

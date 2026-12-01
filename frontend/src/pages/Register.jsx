@@ -51,9 +51,9 @@ function Register() {
         <button type="submit">Registreren</button>
       </form>
 
-      {errorMessage && <p>{errorMessage}</p>}
+      {errorMessage && <p role="alert">{errorMessage}</p>}
       {registered && (
-        <p>
+        <p role="status">
           Account aangemaakt. <Link to="/login">Log nu in</Link>.
         </p>
       )}

@@ -75,9 +75,9 @@ function BlogPostForm() {
         <button type="submit">Opslaan</button>
       </form>
 
-      {errorMessage && <p>{errorMessage}</p>}
+      {errorMessage && <p role="alert">{errorMessage}</p>}
       {savedBlogPost && (
-        <p>
+        <p role="status">
           Blogpost opgeslagen. <Link to={`/blog/${savedBlogPost.id}`}>Bekijk de blogpost</Link>.
         </p>
       )}

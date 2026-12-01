@@ -49,22 +49,22 @@ function BlogPostDetail({ canEdit }) {
   if (deleted) {
     return (
       <>
-        <p>De blogpost is verwijderd.</p>
+        <p role="status">De blogpost is verwijderd.</p>
         <Link to="/blog">Terug naar de blog</Link>
       </>
     )
   }
 
   if (loading) {
-    return <p>Blogpost laden...</p>
+    return <p role="status">Blogpost laden...</p>
   }
 
   if (errorMessage) {
-    return <p>{errorMessage}</p>
+    return <p role="alert">{errorMessage}</p>
   }
 
   if (blogPost === null) {
-    return <p>Deze blogpost bestaat niet.</p>
+    return <p role="alert">Deze blogpost bestaat niet.</p>
   }
 
   return (
@@ -79,7 +79,7 @@ function BlogPostDetail({ canEdit }) {
           <button type="button" onClick={handleDelete}>Verwijderen</button>
         </p>
       )}
-      {deleteError && <p>{deleteError}</p>}
+      {deleteError && <p role="alert">{deleteError}</p>}
     </article>
   )
 }

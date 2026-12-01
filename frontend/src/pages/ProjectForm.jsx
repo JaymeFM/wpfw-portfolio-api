@@ -89,9 +89,9 @@ function ProjectForm() {
         <button type="submit">Opslaan</button>
       </form>
 
-      {errorMessage && <p>{errorMessage}</p>}
+      {errorMessage && <p role="alert">{errorMessage}</p>}
       {savedProject && (
-        <p>
+        <p role="status">
           Project opgeslagen. <Link to={`/projects/${savedProject.id}`}>Bekijk het project</Link>.
         </p>
       )}
