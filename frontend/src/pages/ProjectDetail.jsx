@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router'
-import { getProject } from '../api/projects.js'
+import { Link, useParams } from 'react-router'
+import { deleteProject, getProject } from '../api/projects.js'
 
-function ProjectDetail() {
+function ProjectDetail({ canEdit }) {
   const { id } = useParams()
   const [project, setProject] = useState(null)
   const [loading, setLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
+  const [deleted, setDeleted] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
 
   useEffect(() => {
     let ignore = false
@@ -31,6 +33,28 @@ function ProjectDetail() {
     }
   }, [id])
 
+  async function handleDelete() {
+    if (!window.confirm('Weet je zeker dat je dit project wilt verwijderen?')) {
+      return
+    }
+
+    try {
+      await deleteProject(id)
+      setDeleted(true)
+    } catch (error) {
+      setDeleteError(error.message)
+    }
+  }
+
+  if (deleted) {
+    return (
+      <>
+        <p>Het project is verwijderd.</p>
+        <Link to="/projects">Terug naar projecten</Link>
+      </>
+    )
+  }
+
   if (loading) {
     return <p>Project laden...</p>
   }
@@ -50,6 +74,14 @@ function ProjectDetail() {
       <p>Datum: {new Date(project.date).toLocaleDateString('nl-NL')}</p>
       <p>{project.description}</p>
       {project.gitHubUrl && <a href={project.gitHubUrl}>Bekijk op GitHub</a>}
+
+      {canEdit && (
+        <p>
+          <Link to={`/projects/${project.id}/edit`}>Bewerken</Link>
+          <button type="button" onClick={handleDelete}>Verwijderen</button>
+        </p>
+      )}
+      {deleteError && <p>{deleteError}</p>}
     </article>
   )
 }

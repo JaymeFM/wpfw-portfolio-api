@@ -5,6 +5,7 @@ import Navigation from './components/Navigation.jsx'
 import Home from './pages/Home.jsx'
 import ProjectList from './pages/ProjectList.jsx'
 import ProjectDetail from './pages/ProjectDetail.jsx'
+import ProjectForm from './pages/ProjectForm.jsx'
 import BlogPostList from './pages/BlogPostList.jsx'
 import BlogPostDetail from './pages/BlogPostDetail.jsx'
 import Login from './pages/Login.jsx'
@@ -24,6 +25,8 @@ function App() {
     logout().then(() => setUser(null))
   }
 
+  const canEdit = user !== null && (user.roles.includes('Editor') || user.roles.includes('Admin'))
+
   return (
     <>
       <header>
@@ -33,8 +36,10 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<ProjectList />} />
-          <Route path="/projects/:id" element={<ProjectDetail />} />
+          <Route path="/projects" element={<ProjectList canEdit={canEdit} />} />
+          <Route path="/projects/new" element={<ProjectForm />} />
+          <Route path="/projects/:id" element={<ProjectDetail canEdit={canEdit} />} />
+          <Route path="/projects/:id/edit" element={<ProjectForm />} />
           <Route path="/blog" element={<BlogPostList />} />
           <Route path="/blog/:id" element={<BlogPostDetail />} />
           <Route path="/login" element={<Login onLogin={setUser} />} />

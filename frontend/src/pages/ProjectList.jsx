@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { getProjects } from '../api/projects.js'
 import ProjectCard from '../components/ProjectCard.jsx'
 
-function ProjectList() {
+function ProjectList({ canEdit }) {
   const [projects, setProjects] = useState([])
   const [loading, setLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
@@ -17,6 +18,7 @@ function ProjectList() {
   return (
     <>
       <h1>Projecten</h1>
+      {canEdit && <Link to="/projects/new">Nieuw project</Link>}
 
       {loading && <p>Projecten laden...</p>}
       {errorMessage && <p>{errorMessage}</p>}

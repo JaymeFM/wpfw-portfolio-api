@@ -21,3 +21,59 @@ export async function getProject(id) {
 
   return response.json()
 }
+
+export async function createProject(project) {
+  const response = await fetch('/api/projects', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(project),
+  })
+
+  if (!response.ok) {
+    throw new Error(await getErrorMessage(response))
+  }
+
+  return response.json()
+}
+
+export async function updateProject(id, project) {
+  const response = await fetch(`/api/projects/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(project),
+  })
+
+  if (!response.ok) {
+    throw new Error(await getErrorMessage(response))
+  }
+
+  return response.json()
+}
+
+export async function deleteProject(id) {
+  const response = await fetch(`/api/projects/${id}`, { method: 'DELETE' })
+
+  if (!response.ok) {
+    throw new Error(await getErrorMessage(response))
+  }
+}
+
+async function getErrorMessage(response) {
+  if (response.status === 400) {
+    return response.json()
+  }
+
+  if (response.status === 401) {
+    return 'Je bent niet ingelogd (401). Log in om projecten te beheren.'
+  }
+
+  if (response.status === 403) {
+    return 'Je hebt geen rechten (403). Alleen een Editor of Admin mag projecten beheren.'
+  }
+
+  if (response.status === 404) {
+    return 'Dit project bestaat niet.'
+  }
+
+  return 'Er ging iets mis. Probeer het later opnieuw.'
+}
