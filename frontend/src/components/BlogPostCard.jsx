@@ -6,7 +6,7 @@ function BlogPostCard({ blogPost }) {
       <h2>
         <Link to={`/blog/${blogPost.id}`}>{blogPost.title}</Link>
       </h2>
-      <p>{blogPost.publishedAt}</p>
+      <p>{new Date(blogPost.publishedAt).toLocaleDateString('nl-NL')}</p>
     </article>
   )
 }

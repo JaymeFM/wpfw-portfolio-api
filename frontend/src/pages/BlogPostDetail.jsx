@@ -46,7 +46,7 @@ function BlogPostDetail() {
   return (
     <article>
       <h1>{blogPost.title}</h1>
-      <p>Gepubliceerd: {blogPost.publishedAt}</p>
+      <p>Gepubliceerd: {new Date(blogPost.publishedAt).toLocaleDateString('nl-NL')}</p>
       <p>{blogPost.content}</p>
     </article>
   )

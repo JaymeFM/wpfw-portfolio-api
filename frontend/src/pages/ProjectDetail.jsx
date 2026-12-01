@@ -47,7 +47,7 @@ function ProjectDetail() {
     <article>
       <h1>{project.title}</h1>
       <p>Categorie: {project.category}</p>
-      <p>Datum: {project.date}</p>
+      <p>Datum: {new Date(project.date).toLocaleDateString('nl-NL')}</p>
       <p>{project.description}</p>
       {project.gitHubUrl && <a href={project.gitHubUrl}>Bekijk op GitHub</a>}
     </article>
