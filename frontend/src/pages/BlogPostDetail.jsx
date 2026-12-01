@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { deleteBlogPost, getBlogPost } from '../api/blogPosts.js'
+import { Button } from '../components/ui/button.jsx'
 
 function BlogPostDetail({ canEdit }) {
   const { id } = useParams()
@@ -74,9 +75,11 @@ function BlogPostDetail({ canEdit }) {
       <p>{blogPost.content}</p>
 
       {canEdit && (
-        <p>
-          <Link to={`/blog/${blogPost.id}/edit`}>Bewerken</Link>
-          <button type="button" onClick={handleDelete}>Verwijderen</button>
+        <p className="actions">
+          <Button asChild variant="outline">
+            <Link to={`/blog/${blogPost.id}/edit`}>Bewerken</Link>
+          </Button>
+          <Button type="button" variant="destructive" onClick={handleDelete}>Verwijderen</Button>
         </p>
       )}
       {deleteError && <p role="alert">{deleteError}</p>}

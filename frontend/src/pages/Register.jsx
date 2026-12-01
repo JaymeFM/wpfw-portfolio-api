@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { register } from '../api/auth.js'
+import { Button } from '../components/ui/button.jsx'
+import { Input } from '../components/ui/input.jsx'
+import { Label } from '../components/ui/label.jsx'
 
 function Register() {
   const [email, setEmail] = useState('')
@@ -27,8 +30,8 @@ function Register() {
 
       <form onSubmit={handleSubmit}>
         <div>
-          <label htmlFor="email">E-mail</label>
-          <input
+          <Label htmlFor="email">E-mail</Label>
+          <Input
             id="email"
             type="email"
             value={email}
@@ -38,8 +41,8 @@ function Register() {
         </div>
 
         <div>
-          <label htmlFor="password">Wachtwoord</label>
-          <input
+          <Label htmlFor="password">Wachtwoord</Label>
+          <Input
             id="password"
             type="password"
             value={password}
@@ -48,7 +51,7 @@ function Register() {
           />
         </div>
 
-        <button type="submit">Registreren</button>
+        <Button type="submit">Registreren</Button>
       </form>
 
       {errorMessage && <p role="alert">{errorMessage}</p>}

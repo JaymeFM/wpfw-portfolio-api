@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { getMe, login } from '../api/auth.js'
+import { Button } from '../components/ui/button.jsx'
+import { Input } from '../components/ui/input.jsx'
+import { Label } from '../components/ui/label.jsx'
 
 function Login({ onLogin }) {
   const [email, setEmail] = useState('')
@@ -28,8 +31,8 @@ function Login({ onLogin }) {
 
       <form onSubmit={handleSubmit}>
         <div>
-          <label htmlFor="email">E-mail</label>
-          <input
+          <Label htmlFor="email">E-mail</Label>
+          <Input
             id="email"
             type="email"
             value={email}
@@ -39,8 +42,8 @@ function Login({ onLogin }) {
         </div>
 
         <div>
-          <label htmlFor="password">Wachtwoord</label>
-          <input
+          <Label htmlFor="password">Wachtwoord</Label>
+          <Input
             id="password"
             type="password"
             value={password}
@@ -49,7 +52,7 @@ function Login({ onLogin }) {
           />
         </div>
 
-        <button type="submit">Inloggen</button>
+        <Button type="submit">Inloggen</Button>
       </form>
 
       {errorMessage && <p role="alert">{errorMessage}</p>}

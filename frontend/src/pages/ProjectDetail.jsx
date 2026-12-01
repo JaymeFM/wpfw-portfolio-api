@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { deleteProject, getProject } from '../api/projects.js'
+import { Button } from '../components/ui/button.jsx'
 
 function ProjectDetail({ canEdit }) {
   const { id } = useParams()
@@ -76,9 +77,11 @@ function ProjectDetail({ canEdit }) {
       {project.gitHubUrl && <a href={project.gitHubUrl}>Bekijk op GitHub</a>}
 
       {canEdit && (
-        <p>
-          <Link to={`/projects/${project.id}/edit`}>Bewerken</Link>
-          <button type="button" onClick={handleDelete}>Verwijderen</button>
+        <p className="actions">
+          <Button asChild variant="outline">
+            <Link to={`/projects/${project.id}/edit`}>Bewerken</Link>
+          </Button>
+          <Button type="button" variant="destructive" onClick={handleDelete}>Verwijderen</Button>
         </p>
       )}
       {deleteError && <p role="alert">{deleteError}</p>}

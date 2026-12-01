@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { createProject, getProject, updateProject } from '../api/projects.js'
+import { Button } from '../components/ui/button.jsx'
+import { Input } from '../components/ui/input.jsx'
+import { Label } from '../components/ui/label.jsx'
+import { Textarea } from '../components/ui/textarea.jsx'
 
 function ProjectForm() {
   const { id } = useParams()
@@ -62,31 +66,31 @@ function ProjectForm() {
 
       <form onSubmit={handleSubmit}>
         <div>
-          <label htmlFor="title">Titel</label>
-          <input id="title" value={title} onChange={(event) => setTitle(event.target.value)} />
+          <Label htmlFor="title">Titel</Label>
+          <Input id="title" value={title} onChange={(event) => setTitle(event.target.value)} />
         </div>
 
         <div>
-          <label htmlFor="description">Beschrijving</label>
-          <textarea id="description" value={description} onChange={(event) => setDescription(event.target.value)} />
+          <Label htmlFor="description">Beschrijving</Label>
+          <Textarea id="description" value={description} onChange={(event) => setDescription(event.target.value)} />
         </div>
 
         <div>
-          <label htmlFor="category">Categorie</label>
-          <input id="category" value={category} onChange={(event) => setCategory(event.target.value)} />
+          <Label htmlFor="category">Categorie</Label>
+          <Input id="category" value={category} onChange={(event) => setCategory(event.target.value)} />
         </div>
 
         <div>
-          <label htmlFor="gitHubUrl">GitHub-link (optioneel)</label>
-          <input id="gitHubUrl" type="url" value={gitHubUrl} onChange={(event) => setGitHubUrl(event.target.value)} />
+          <Label htmlFor="gitHubUrl">GitHub-link (optioneel)</Label>
+          <Input id="gitHubUrl" type="url" value={gitHubUrl} onChange={(event) => setGitHubUrl(event.target.value)} />
         </div>
 
         <div>
-          <label htmlFor="date">Datum</label>
-          <input id="date" type="date" value={date} onChange={(event) => setDate(event.target.value)} />
+          <Label htmlFor="date">Datum</Label>
+          <Input id="date" type="date" value={date} onChange={(event) => setDate(event.target.value)} />
         </div>
 
-        <button type="submit">Opslaan</button>
+        <Button type="submit">Opslaan</Button>
       </form>
 
       {errorMessage && <p role="alert">{errorMessage}</p>}

@@ -1,12 +1,19 @@
 import { Link } from 'react-router'
+import { Card, CardDescription, CardHeader, CardTitle } from './ui/card.jsx'
 
 function ProjectCard({ project }) {
   return (
     <article>
-      <h2>
-        <Link to={`/projects/${project.id}`}>{project.title}</Link>
-      </h2>
-      <p>{project.category}</p>
+      <Link to={`/projects/${project.id}`}>
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              <h2>{project.title}</h2>
+            </CardTitle>
+            <CardDescription>{project.category}</CardDescription>
+          </CardHeader>
+        </Card>
+      </Link>
     </article>
   )
 }

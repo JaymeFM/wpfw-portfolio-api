@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { createBlogPost, getBlogPost, updateBlogPost } from '../api/blogPosts.js'
+import { Button } from '../components/ui/button.jsx'
+import { Input } from '../components/ui/input.jsx'
+import { Label } from '../components/ui/label.jsx'
+import { Textarea } from '../components/ui/textarea.jsx'
 
 function BlogPostForm() {
   const { id } = useParams()
@@ -58,21 +62,21 @@ function BlogPostForm() {
 
       <form onSubmit={handleSubmit}>
         <div>
-          <label htmlFor="title">Titel</label>
-          <input id="title" value={title} onChange={(event) => setTitle(event.target.value)} />
+          <Label htmlFor="title">Titel</Label>
+          <Input id="title" value={title} onChange={(event) => setTitle(event.target.value)} />
         </div>
 
         <div>
-          <label htmlFor="content">Inhoud</label>
-          <textarea id="content" value={content} onChange={(event) => setContent(event.target.value)} />
+          <Label htmlFor="content">Inhoud</Label>
+          <Textarea id="content" value={content} onChange={(event) => setContent(event.target.value)} />
         </div>
 
         <div>
-          <label htmlFor="publishedAt">Publicatiedatum</label>
-          <input id="publishedAt" type="datetime-local" value={publishedAt} onChange={(event) => setPublishedAt(event.target.value)} />
+          <Label htmlFor="publishedAt">Publicatiedatum</Label>
+          <Input id="publishedAt" type="datetime-local" value={publishedAt} onChange={(event) => setPublishedAt(event.target.value)} />
         </div>
 
-        <button type="submit">Opslaan</button>
+        <Button type="submit">Opslaan</Button>
       </form>
 
       {errorMessage && <p role="alert">{errorMessage}</p>}
