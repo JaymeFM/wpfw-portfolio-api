@@ -1,22 +1,33 @@
-import { Link, Route, Routes } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Route, Routes } from 'react-router'
+import { getMe, logout } from './api/auth.js'
+import Navigation from './components/Navigation.jsx'
 import Home from './pages/Home.jsx'
 import ProjectList from './pages/ProjectList.jsx'
 import ProjectDetail from './pages/ProjectDetail.jsx'
 import BlogPostList from './pages/BlogPostList.jsx'
 import BlogPostDetail from './pages/BlogPostDetail.jsx'
+import Login from './pages/Login.jsx'
+import Register from './pages/Register.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function App() {
+  const [user, setUser] = useState(null)
+
+  useEffect(() => {
+    getMe()
+      .then((data) => setUser(data))
+      .catch(() => setUser(null))
+  }, [])
+
+  function handleLogout() {
+    logout().then(() => setUser(null))
+  }
+
   return (
     <>
       <header>
-        <nav>
-          <ul>
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/projects">Projecten</Link></li>
-            <li><Link to="/blog">Blog</Link></li>
-          </ul>
-        </nav>
+        <Navigation user={user} onLogout={handleLogout} />
       </header>
 
       <main>
@@ -26,6 +37,8 @@ function App() {
           <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/blog" element={<BlogPostList />} />
           <Route path="/blog/:id" element={<BlogPostDetail />} />
+          <Route path="/login" element={<Login onLogin={setUser} />} />
+          <Route path="/register" element={<Register />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
