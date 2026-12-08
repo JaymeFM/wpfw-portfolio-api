@@ -1,10 +1,12 @@
+using PortfolioApi.Features.Security;
+
 namespace PortfolioApi.Features.BlogPosts;
 
 public static class BlogPostEndpoints
 {
     public static void MapBlogPostEndpoints(this WebApplication app)
     {
-        var group = app.MapGroup("/api/blogposts").WithTags("BlogPosts");
+        var group = app.MapGroup("/api/blogposts").WithTags("BlogPosts").RequireCsrfToken();
 
         group.MapGet("/", async (BlogPostService service) =>
             Results.Ok(await service.GetAllAsync()));

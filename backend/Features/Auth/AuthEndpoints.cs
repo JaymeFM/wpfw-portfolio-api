@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
+using PortfolioApi.Features.Security;
 
 namespace PortfolioApi.Features.Auth;
 
@@ -7,7 +8,7 @@ public static class AuthEndpoints
 {
     public static void MapAuthEndpoints(this WebApplication app)
     {
-        var group = app.MapGroup("/api/auth").WithTags("Auth");
+        var group = app.MapGroup("/api/auth").WithTags("Auth").RequireCsrfToken();
 
         group.MapPost("/register", async (RegisterDto dto, UserManager<IdentityUser> userManager) =>
         {

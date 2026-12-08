@@ -13,6 +13,7 @@ public class AuthTests(PortfolioApiFactory factory) : IClassFixture<PortfolioApi
     {
         // Arrange
         var client = factory.CreateClient();
+        await factory.AddCsrfTokenAsync(client);
         var dto = new RegisterDto($"{Guid.NewGuid()}@test.nl", "Test1!" + Guid.NewGuid());
 
         // Act
@@ -33,6 +34,7 @@ public class AuthTests(PortfolioApiFactory factory) : IClassFixture<PortfolioApi
     {
         // Arrange
         var client = factory.CreateClient();
+        await factory.AddCsrfTokenAsync(client);
         var dto = new RegisterDto($"{Guid.NewGuid()}@test.nl", "abc");
 
         // Act
@@ -50,6 +52,7 @@ public class AuthTests(PortfolioApiFactory factory) : IClassFixture<PortfolioApi
     {
         // Arrange
         var client = factory.CreateClient();
+        await factory.AddCsrfTokenAsync(client);
         var dto = new RegisterDto($"{Guid.NewGuid()}@test.nl", "Test1!" + Guid.NewGuid());
         await client.PostAsJsonAsync("/api/auth/register", dto);
 
@@ -65,6 +68,7 @@ public class AuthTests(PortfolioApiFactory factory) : IClassFixture<PortfolioApi
     {
         // Arrange
         var client = factory.CreateClient();
+        await factory.AddCsrfTokenAsync(client);
         var email = $"{Guid.NewGuid()}@test.nl";
         var password = "Test1!" + Guid.NewGuid();
         await client.PostAsJsonAsync("/api/auth/register", new RegisterDto(email, password));
@@ -82,6 +86,7 @@ public class AuthTests(PortfolioApiFactory factory) : IClassFixture<PortfolioApi
     {
         // Arrange
         var client = factory.CreateClient();
+        await factory.AddCsrfTokenAsync(client);
         var email = $"{Guid.NewGuid()}@test.nl";
         await client.PostAsJsonAsync("/api/auth/register", new RegisterDto(email, "Test1!" + Guid.NewGuid()));
 

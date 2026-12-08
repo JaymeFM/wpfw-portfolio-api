@@ -4,6 +4,7 @@ using PortfolioApi.Data;
 using PortfolioApi.Features.Auth;
 using PortfolioApi.Features.BlogPosts;
 using PortfolioApi.Features.Projects;
+using PortfolioApi.Features.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,6 +38,14 @@ builder.Services.ConfigureApplicationCookie(options =>
     };
 });
 
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = securePolicy;
+});
+
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("EditorOfAdmin", policy => policy.RequireRole("Editor", "Admin"));
@@ -56,6 +65,7 @@ app.UseSwaggerUI();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.MapSecurityEndpoints();
 app.MapAuthEndpoints();
 app.MapProjectEndpoints();
 app.MapBlogPostEndpoints();

@@ -1,10 +1,12 @@
+using PortfolioApi.Features.Security;
+
 namespace PortfolioApi.Features.Projects;
 
 public static class ProjectEndpoints
 {
     public static void MapProjectEndpoints(this WebApplication app)
     {
-        var group = app.MapGroup("/api/projects").WithTags("Projects");
+        var group = app.MapGroup("/api/projects").WithTags("Projects").RequireCsrfToken();
 
         group.MapGet("/", async (ProjectService service) =>
             Results.Ok(await service.GetAllAsync()));

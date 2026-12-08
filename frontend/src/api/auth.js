@@ -1,7 +1,9 @@
+import { getCsrfToken } from './csrf.js'
+
 export async function register(email, password) {
   const response = await fetch('/api/auth/register', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': await getCsrfToken() },
     body: JSON.stringify({ email, password }),
   })
 
@@ -18,7 +20,7 @@ export async function register(email, password) {
 export async function login(email, password) {
   const response = await fetch('/api/auth/login', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': await getCsrfToken() },
     body: JSON.stringify({ email, password }),
   })
 
@@ -32,7 +34,10 @@ export async function login(email, password) {
 }
 
 export async function logout() {
-  const response = await fetch('/api/auth/logout', { method: 'POST' })
+  const response = await fetch('/api/auth/logout', {
+    method: 'POST',
+    headers: { 'X-CSRF-TOKEN': await getCsrfToken() },
+  })
 
   if (!response.ok) {
     throw new Error('Uitloggen is mislukt.')

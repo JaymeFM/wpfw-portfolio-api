@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using PortfolioApi.Data;
 using PortfolioApi.Features.Auth;
+using PortfolioApi.Features.Security;
 
 [assembly: CollectionBehavior(DisableTestParallelization = true)]
 
@@ -40,9 +41,17 @@ public class PortfolioApiFactory : WebApplicationFactory<Program>
         return host;
     }
 
+    public async Task AddCsrfTokenAsync(HttpClient client)
+    {
+        var csrf = await client.GetFromJsonAsync<CsrfTokenDto>("/api/security/csrf");
+        client.DefaultRequestHeaders.Remove("X-CSRF-TOKEN");
+        client.DefaultRequestHeaders.Add("X-CSRF-TOKEN", csrf!.Token);
+    }
+
     public async Task<HttpClient> CreateLoggedInClientAsync(string role)
     {
         var client = CreateClient();
+        await AddCsrfTokenAsync(client);
         var email = $"{Guid.NewGuid()}@test.nl";
         var password = "Test1!" + Guid.NewGuid();
 
@@ -57,6 +66,7 @@ public class PortfolioApiFactory : WebApplicationFactory<Program>
         }
 
         await client.PostAsJsonAsync("/api/auth/login", new LoginDto(email, password));
+        await AddCsrfTokenAsync(client);
         return client;
     }
 }

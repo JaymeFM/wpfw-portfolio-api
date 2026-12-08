@@ -1,3 +1,5 @@
+import { getCsrfToken } from './csrf.js'
+
 export async function getBlogPosts() {
   const response = await fetch('/api/blogposts')
 
@@ -25,7 +27,7 @@ export async function getBlogPost(id) {
 export async function createBlogPost(blogPost) {
   const response = await fetch('/api/blogposts', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': await getCsrfToken() },
     body: JSON.stringify(blogPost),
   })
 
@@ -39,7 +41,7 @@ export async function createBlogPost(blogPost) {
 export async function updateBlogPost(id, blogPost) {
   const response = await fetch(`/api/blogposts/${id}`, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': await getCsrfToken() },
     body: JSON.stringify(blogPost),
   })
 
@@ -51,7 +53,10 @@ export async function updateBlogPost(id, blogPost) {
 }
 
 export async function deleteBlogPost(id) {
-  const response = await fetch(`/api/blogposts/${id}`, { method: 'DELETE' })
+  const response = await fetch(`/api/blogposts/${id}`, {
+    method: 'DELETE',
+    headers: { 'X-CSRF-TOKEN': await getCsrfToken() },
+  })
 
   if (!response.ok) {
     throw new Error(await getErrorMessage(response))

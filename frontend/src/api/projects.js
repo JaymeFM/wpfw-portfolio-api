@@ -1,3 +1,5 @@
+import { getCsrfToken } from './csrf.js'
+
 export async function getProjects() {
   const response = await fetch('/api/projects')
 
@@ -25,7 +27,7 @@ export async function getProject(id) {
 export async function createProject(project) {
   const response = await fetch('/api/projects', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': await getCsrfToken() },
     body: JSON.stringify(project),
   })
 
@@ -39,7 +41,7 @@ export async function createProject(project) {
 export async function updateProject(id, project) {
   const response = await fetch(`/api/projects/${id}`, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': await getCsrfToken() },
     body: JSON.stringify(project),
   })
 
@@ -51,7 +53,10 @@ export async function updateProject(id, project) {
 }
 
 export async function deleteProject(id) {
-  const response = await fetch(`/api/projects/${id}`, { method: 'DELETE' })
+  const response = await fetch(`/api/projects/${id}`, {
+    method: 'DELETE',
+    headers: { 'X-CSRF-TOKEN': await getCsrfToken() },
+  })
 
   if (!response.ok) {
     throw new Error(await getErrorMessage(response))
