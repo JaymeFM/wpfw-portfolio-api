@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PortfolioApi.Data;
 using PortfolioApi.Features.Auth;
@@ -45,6 +46,10 @@ builder.Services.AddAntiforgery(options =>
     options.Cookie.SameSite = SameSiteMode.Lax;
     options.Cookie.SecurePolicy = securePolicy;
 });
+
+builder.Services.AddDataProtection()
+    .SetApplicationName("Portfolio")
+    .PersistKeysToDbContext<PortfolioDbContext>();
 
 builder.Services.AddAuthorization(options =>
 {

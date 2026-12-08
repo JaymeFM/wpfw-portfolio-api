@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -6,10 +7,11 @@ using PortfolioApi.Features.Projects;
 
 namespace PortfolioApi.Data;
 
-public class PortfolioDbContext(DbContextOptions<PortfolioDbContext> options) : IdentityDbContext(options)
+public class PortfolioDbContext(DbContextOptions<PortfolioDbContext> options) : IdentityDbContext(options), IDataProtectionKeyContext
 {
     public DbSet<Project> Projects => Set<Project>();
     public DbSet<BlogPost> BlogPosts => Set<BlogPost>();
+    public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
