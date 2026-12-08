@@ -7,8 +7,11 @@ using PortfolioApi.Features.Projects;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var connectionString = builder.Configuration.GetConnectionString("PortfolioDb")
+    ?? throw new InvalidOperationException("ConnectionStrings:PortfolioDb ontbreekt. Zie README.md.");
+
 builder.Services.AddDbContext<PortfolioDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("PortfolioDb")));
+    options.UseSqlServer(connectionString));
 
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<PortfolioDbContext>();
