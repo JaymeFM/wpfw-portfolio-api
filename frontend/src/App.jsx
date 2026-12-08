@@ -50,6 +50,10 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
+
+      <footer>
+        <p>Portfolio · versie 1</p>
+      </footer>
     </>
   )
 }

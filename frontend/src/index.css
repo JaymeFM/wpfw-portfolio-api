@@ -147,7 +147,8 @@
   }
 
   nav,
-  main {
+  main,
+  footer {
     max-width: 48rem;
     margin: 0 auto;
     padding: 1rem;
@@ -243,5 +244,10 @@
 
   [role="alert"] {
     color: var(--destructive);
+  }
+
+  footer {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
   }
 }
