@@ -3,7 +3,9 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using PortfolioApi.Data;
 using PortfolioApi.Features.Auth;
@@ -14,10 +16,17 @@ namespace PortfolioApi.Tests;
 
 public class PortfolioApiFactory : WebApplicationFactory<Program>
 {
+    private readonly string databaseFile = Path.Combine(Path.GetTempPath(), $"portfolio-test-{Guid.NewGuid()}.db");
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        builder.UseSetting("ConnectionStrings:PortfolioDb",
-            "Server=localhost\\SQLEXPRESS;Database=PortfolioDb_Tests;Trusted_Connection=True;TrustServerCertificate=True");
+        builder.ConfigureServices(services =>
+        {
+            services.RemoveAll<DbContextOptions<PortfolioDbContext>>();
+            services.RemoveAll<IDbContextOptionsConfiguration<PortfolioDbContext>>();
+            services.AddDbContext<PortfolioDbContext>(options =>
+                options.UseSqlite($"Data Source={databaseFile};Pooling=False"));
+        });
     }
 
     protected override IHost CreateHost(IHostBuilder builder)
@@ -26,8 +35,7 @@ public class PortfolioApiFactory : WebApplicationFactory<Program>
 
         using var scope = host.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<PortfolioDbContext>();
-        db.Database.EnsureDeleted();
-        db.Database.Migrate();
+        db.Database.EnsureCreated();
 
         return host;
     }
